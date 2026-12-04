@@ -534,7 +534,7 @@ EMBEDDED_ICON_B64 = (
     if not getattr(sys, "frozen", False)
     else open(os.path.join(getattr(sys, "_MEIPASS", "."), "assets", "embedded_icon_b64.txt"), "r").read().strip()
 )
-ICON_ICO_NAME = "VDS_icon.ico"
+ICON_ICO_NAME = "VDS_UPS_Tracking_Checker.ico"  # this app's own icon
 LOGO_PNG_NAME = "VDS_Logo.png"
 APP_TITLE = "VDS Desk Solutions - UPS Tracking Checker"
 

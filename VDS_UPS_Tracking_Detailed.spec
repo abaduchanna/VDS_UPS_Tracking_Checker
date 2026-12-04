@@ -17,7 +17,7 @@ a = Analysis(
     datas=[
         ('splash.png', '.'),
         ('assets', 'assets'),
-        ('VDS_icon.ico', '.'),
+        ('VDS_UPS_Tracking_Detailed.ico', '.'),
         ('VDS_Logo.png', '.'),
         ('theme_manager_qt.py', '.'),
         ('header_manager_qt.py', '.'),
@@ -130,5 +130,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='VDS_icon.ico',
+    icon='VDS_UPS_Tracking_Detailed.ico',
 )

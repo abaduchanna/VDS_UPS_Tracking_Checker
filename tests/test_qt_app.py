@@ -82,3 +82,11 @@ def test_app_scripts_import_clean():
                 if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
         missing = sorted(used - defined)
         assert not missing, f"{os.path.basename(app)}: undefined names {missing}"
+
+
+def test_each_app_has_its_own_icon():
+    for spec in SPECS:
+        app = os.path.splitext(os.path.basename(spec))[0]
+        assert os.path.exists(os.path.join(ROOT, app + ".ico")), f"{app}.ico missing"
+        assert f"icon='{app}.ico'" in _read(spec)
+        assert f'ICON_ICO_NAME = "{app}.ico"' in _read(os.path.join(ROOT, app + ".py"))
