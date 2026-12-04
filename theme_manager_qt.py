@@ -18,6 +18,24 @@ from datetime import datetime
 _THEME_MANAGER_QT_VERSION = "1.0.0"
 
 
+def _check_icon():
+    """White tick for the checked QCheckBox indicator (QSS needs a file).
+    Written once per run into the temp dir; forward slashes for QSS."""
+    import os
+    import tempfile
+    path = os.path.join(tempfile.gettempdir(), "vds_qss_check.svg")
+    if not os.path.exists(path):
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write('<svg xmlns="http://www.w3.org/2000/svg" width="16" '
+                        'height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 '
+                        '6-7" fill="none" stroke="#ffffff" stroke-width="2" '
+                        'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+        except OSError:
+            return ""
+    return path.replace("\\", "/")
+
+
 class ThemeManagerQt:
     """Manages light/dark themes for a PySide6 app via QSS."""
 
@@ -133,6 +151,26 @@ class ThemeManagerQt:
                 color: {c['text_dim']};
                 background: {c['panel_alt']};
             }}
+            QPushButton#primary {{
+                background: {self.BRAND_RED};
+                color: {self.BRAND_WHITE};
+                border: 1px solid {self.BRAND_RED};
+                font-weight: 600;
+                padding: 7px 18px;
+            }}
+            QPushButton#primary:hover {{
+                background: #2350C4;
+                border-color: #2350C4;
+            }}
+            QPushButton#primary:disabled {{
+                background: {c['panel_alt']};
+                color: {c['text_dim']};
+                border-color: {c['border']};
+            }}
+            QPushButton:focus, QLineEdit:focus, QTextEdit:focus,
+            QPlainTextEdit:focus, QSpinBox:focus, QComboBox:focus {{
+                border: 1px solid {self.BRAND_RED};
+            }}
             QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QComboBox {{
                 background: {c['input']};
                 color: {c['text']};
@@ -150,7 +188,26 @@ class ThemeManagerQt:
             }}
             QCheckBox, QRadioButton {{
                 background: transparent;
-                spacing: 6px;
+                spacing: 8px;
+            }}
+            QCheckBox::indicator {{
+                width: 16px;
+                height: 16px;
+                border: 1px solid {c['text_dim']};
+                border-radius: 3px;
+                background: {c['input']};
+            }}
+            QCheckBox::indicator:hover {{
+                border-color: {self.BRAND_RED};
+            }}
+            QCheckBox::indicator:checked {{
+                background: {self.BRAND_RED};
+                border-color: {self.BRAND_RED};
+                image: url("{_check_icon()}");
+            }}
+            QCheckBox:focus {{
+                color: {c['text']};
+                outline: none;
             }}
             QTabWidget::pane {{
                 border: 1px solid {c['border']};

@@ -340,7 +340,7 @@ class FixedHeaderManagerQt:
 
         self.footer_frame = _FooterArcFrame()
         self.footer_frame.setObjectName("gfhFooter")
-        self.footer_frame.setFixedHeight(24)
+        self.footer_frame.setFixedHeight(30)
         self.footer_frame.setStyleSheet(f"background: {self.BRAND_NAVY};")
         footer_layout = QHBoxLayout(self.footer_frame)
         footer_layout.setContentsMargins(0, 0, 0, 0)
@@ -349,7 +349,7 @@ class FixedHeaderManagerQt:
         self.copyright_label.setObjectName("gfhFooter")
         self.copyright_label.setAlignment(Qt.AlignCenter)
         self.copyright_label.setStyleSheet(
-            f"background: transparent; color: #8a93a0; font-size: 8pt;")
+            f"background: transparent; color: #a3acb8; font-size: 9pt;")
         footer_layout.addWidget(self.copyright_label)
 
         parent_layout.addWidget(self.footer_frame)
